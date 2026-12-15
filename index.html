@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V.B. Narendra — Security Engineer in the making</title>
+  <meta name="description" content="Portfolio of V.B. Narendra (nar7n): cybersecurity, packet analysis, secure backend engineering, SOC labs." />
+  <meta property="og:title" content="V.B. Narendra — nar7n" />
+  <meta property="og:description" content="I learn security by building it. Projects, labs, stats and resume." />
+  <meta name="theme-color" content="#0b0d0c" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0d0c'/><text x='5' y='22' font-family='monospace' font-size='16' fill='%2339ff88'>&gt;_</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- boot sequence -->
+  <div id="boot" aria-hidden="true">
+    <pre id="boot-log"></pre>
+    <button id="boot-skip">press any key to skip</button>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span></span></div>
+  <div class="spot" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="nav-logo"><span class="g">&gt;_</span> nar7n<span class="blink">▍</span></a>
+    <nav>
+      <a href="#about" data-roll>./about</a>
+      <a href="#work" data-roll>./work</a>
+      <a href="#journey" data-roll>./journey</a>
+      <a href="#stats" data-roll>./stats</a>
+      <a href="#contact" data-roll>./contact</a>
+    </nav>
+    <a class="nav-cta" id="nav-resume" target="_blank" rel="noopener">resume.pdf ↓</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-meta">
+        <span class="pill"><i class="dot"></i><span id="status"></span></span>
+        <span class="mono dim" id="clock"></span>
+      </div>
+      <h1 class="hero-name">
+        <span class="line"><span class="scramble" data-text="V.B.">V.B.</span></span>
+        <span class="line"><span class="scramble serif" data-text="Narendra">Narendra</span></span>
+      </h1>
+      <div class="hero-sub">
+        <p class="mono">&gt; <span id="typed"></span><span class="caret">▍</span></p>
+        <p class="hero-lede">I learn security by <em>building it</em>, one raw byte at a time.</p>
+      </div>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-solid">view the work →</a>
+        <a href="#terminal" class="btn">open terminal</a>
+      </div>
+      <div class="scroll-hint mono dim">scroll_down() ↓</div>
+    </section>
+
+    <!-- packet ticker -->
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+    <!-- ABOUT + TERMINAL -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <span class="idx">01</span><h2>whoami</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text" id="bio"></div>
+        <div class="term" id="terminal">
+          <div class="term-bar"><i></i><i></i><i></i><span>nar7n@portfolio: ~</span></div>
+          <div class="term-body" id="term-body"></div>
+          <form class="term-input" id="term-form" autocomplete="off">
+            <span class="g">nar7n@portfolio</span>:<span class="b">~</span>$
+            <input id="term-in" spellcheck="false" aria-label="terminal input" placeholder="type 'help'" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="section">
+      <div class="section-head">
+        <span class="idx">02</span><h2>selected <em class="serif">work</em></h2>
+        <span class="mono dim head-note">hover to inspect · click to expand</span>
+      </div>
+      <ol class="work-list" id="work-list"></ol>
+      <div class="preview" id="preview" aria-hidden="true"><pre></pre></div>
+
+      <div class="more-repos">
+        <div class="mono dim">$ git ls-remote github.com/NarendraVB --all</div>
+        <div class="repo-grid" id="repo-grid"><span class="mono dim">fetching repositories…</span></div>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey" class="section">
+      <div class="section-head">
+        <span class="idx">03</span><h2>learning <em class="serif">curve</em></h2>
+        <span class="mono dim head-note">$ git log --graph --oneline me</span>
+      </div>
+      <div class="journey" id="journey-list"></div>
+    </section>
+
+    <!-- EXPERIENCE + SKILLS -->
+    <section id="experience" class="section">
+      <div class="section-head">
+        <span class="idx">04</span><h2>experience &amp; <em class="serif">skills</em></h2>
+      </div>
+      <div class="xp-grid">
+        <div class="xp" id="xp-list"></div>
+        <div class="skills">
+          <div class="legend mono">
+            <span><i class="lv built"></i>built it</span>
+            <span><i class="lv lab"></i>hands-on lab</span>
+            <span><i class="lv familiar"></i>familiar</span>
+          </div>
+          <div id="skill-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats" class="section">
+      <div class="section-head">
+        <span class="idx">05</span><h2>live <em class="serif">telemetry</em></h2>
+        <span class="mono dim head-note">pulled from the source on every visit</span>
+      </div>
+      <div class="dash">
+        <article class="card card-gh">
+          <header><span class="mono">github</span><a class="mono dim" id="gh-link" target="_blank" rel="noopener">@NarendraVB ↗</a></header>
+          <div class="kpis" id="gh-kpis"></div>
+          <div class="langbar" id="gh-langs"></div>
+          <div class="langkey mono" id="gh-langkey"></div>
+          <img class="contrib" id="gh-contrib" alt="GitHub contribution graph" loading="lazy" />
+        </article>
+        <article class="card card-thm">
+          <header><span class="mono">tryhackme</span><a class="mono dim" id="thm-link" target="_blank" rel="noopener">↗</a></header>
+          <div class="kpis" id="thm-kpis"></div>
+          <ul class="paths" id="thm-paths"></ul>
+        </article>
+        <article class="card card-lc">
+          <header><span class="mono">leetcode</span><a class="mono dim" id="lc-link" target="_blank" rel="noopener"></a></header>
+          <div id="lc-body"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <p class="mono dim">$ ./contact.sh --open-to-work</p>
+      <h2 class="big">Let's <em class="serif">talk</em>.</h2>
+      <button class="mail" id="mail-btn" type="button">
+        <span id="mail-text"></span>
+        <span class="mail-hint mono">click to copy</span>
+      </button>
+      <div class="socials" id="socials"></div>
+    </section>
+  </main>
+
+  <footer class="foot mono dim">
+    <span>© <span id="year"></span> V.B. Narendra · hand-coded, no frameworks</span>
+    <span>status: <span class="g">online</span> · try the konami code</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# nar7n — portfolio
+
+Personal portfolio of **V.B. Narendra**: plain HTML/CSS/JS, no build step. It has a boot sequence, an interactive terminal, project previews you can hover over, a learning-curve timeline and live GitHub/LeetCode stats.
+
+## Edit content
+Everything lives in **`data.js`**: bio, projects, journey, skills, links and stats usernames.
+
+- LeetCode: set `leetcode.username` (and `links.leetcode`). Stats load live through `api/leetcode.js`.
+- TryHackMe: fill in `rank`, `rooms`, `badges` and `streak`. TryHackMe blocks live lookups, so these are typed in by hand.
+- Resume: replace `assets/VB_Narendra_Resume.pdf`.
+
+## Deploy (Vercel)
+1. Go to vercel.com → **Add New → Project** → import this GitHub repo.
+2. Framework preset: **Other**. Leave the build command empty and the output directory as `.`.
+3. Click **Deploy**. Every push to `main` redeploys.
+
+## Run locally
+```
+npx serve .
+```
+The LeetCode card falls back to a public API when `/api` isn't running.
+
+Hidden extras: type `help` in the terminal, try `sudo hire-me`, or enter the Konami code.
