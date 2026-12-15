@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CTF log — V.B. Narendra</title>
+  <meta name="description" content="CTFs and writeups by V.B. Narendra (nar7n)." />
+  <meta name="theme-color" content="#0b0d0c" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b0d0c'/><text x='5' y='22' font-family='monospace' font-size='16' fill='%2339ff88'>&gt;_</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="ctf-page">
+  <div class="cursor" aria-hidden="true"><span></span></div>
+  <div class="spot" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="index.html" class="nav-logo"><span class="g">&gt;_</span> nar7n<span class="blink">▍</span></a>
+    <nav>
+      <a href="index.html#about">./about</a>
+      <a href="index.html#work">./work</a>
+      <a href="ctf.html" class="active">./ctf</a>
+      <a href="index.html#stats">./stats</a>
+      <a href="index.html#contact">./contact</a>
+    </nav>
+    <a class="nav-cta" href="index.html">← home</a>
+  </header>
+
+  <main class="section ctf-main">
+    <p class="mono dim">$ cat ~/ctf/flags.log | wc -l</p>
+    <h1 class="ctf-title">capture <em class="serif">the flag</em></h1>
+    <p class="ctf-lede">Every tile is a CTF I've played. The wall fills up as I go, and each one has notes or a full writeup below.</p>
+
+    <div class="ctf-stats mono" id="ctf-stats"></div>
+
+    <div class="wall-wrap">
+      <div class="wall" id="wall" role="list" aria-label="CTF tiles"></div>
+      <div class="wall-foot mono dim">
+        <span id="wall-note"></span>
+        <span class="wall-legend">easy <i class="t d1"></i><i class="t d2"></i><i class="t d3"></i><i class="t d4"></i> insane</span>
+      </div>
+    </div>
+
+    <div class="ctf-filters" id="ctf-filters"></div>
+
+    <ol class="ctf-list" id="ctf-list"></ol>
+  </main>
+
+  <!-- tooltip -->
+  <div class="tip mono" id="tip" aria-hidden="true"></div>
+
+  <!-- writeup reader -->
+  <div class="reader" id="reader" aria-hidden="true">
+    <div class="reader-backdrop" data-close></div>
+    <article class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+      <div class="term-bar"><i></i><i></i><i></i><span id="reader-path">writeup.md</span><button class="reader-x mono" data-close aria-label="Close">esc ✕</button></div>
+      <div class="reader-head" id="reader-head"></div>
+      <div class="md" id="reader-body"></div>
+    </article>
+  </div>
+
+  <footer class="foot mono dim">
+    <span>© <span id="year"></span> V.B. Narendra</span>
+    <span>all testing done on authorised targets only</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+  <script src="ctfs.js"></script>
+  <script src="ctf.js"></script>
+</body>
+</html>

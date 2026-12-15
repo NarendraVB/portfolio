@@ -295,6 +295,7 @@ password: ************
   <span class="hl">projects</span>    list projects (try: open 1)
   <span class="hl">skills</span>      what I actually know
   <span class="hl">journey</span>     git log of my learning
+  <span class="hl">ctf</span>         my CTFs and writeups
   <span class="hl">stats</span>       jump to live stats
   <span class="hl">resume</span>      download my resume
   <span class="hl">contact</span>     how to reach me
@@ -315,6 +316,7 @@ TryHackMe SEC0 · SEC1 · SAL1 ✓`,
       },
       skills: () => S.skills.map((g) => `<span class="${g.level === "built" ? "hl" : g.level === "lab" ? "am" : "d"}">[${g.level}]</span> ${esc(g.group)}: ${g.items.map(esc).join(", ")}`).join("\n"),
       journey: () => S.journey.map((j) => `<span class="am">*</span> <span class="hl">${esc(j.when.padEnd(9))}</span> ${esc(j.title)}`).join("\n"),
+      ctf: () => { setTimeout(() => (location.href = "ctf.html"), 500); return "→ cd ~/ctf …"; },
       stats: () => { $("#stats").scrollIntoView({ behavior: "smooth" }); return "→ scrolling to telemetry…"; },
       resume: () => { open(S.resume, "_blank"); return `opening <a href="${esc(S.resume)}" target="_blank">resume.pdf</a>`; },
       contact: () => `email: <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>\nlinkedin: <a href="${esc(L.linkedin)}" target="_blank">${esc(L.linkedin.replace("https://www.", ""))}</a>`,
