@@ -435,3 +435,5 @@ button.btn { cursor: pointer; font-family: var(--mono); }
 .card-thm .kpi:first-child .v { font-size: clamp(26px, 2.6vw, 36px); }
 .thm-badge iframe { width: 100%; max-width: 340px; height: 92px; border: 0; display: block; margin: 0 0 14px; border-radius: 10px; }
 .thm-badge:empty { display: none; }
+.paths li.wip::before { content: "◐"; background: transparent; color: var(--amber); border: 1px solid var(--amber); }
+.paths li.wip .mono { margin-left: auto; white-space: nowrap; color: var(--amber); font-size: 11px; }

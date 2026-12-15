@@ -49,7 +49,8 @@ window.SITE = {
       rank: 67035, topPercentage: 3, rooms: 119, badges: 25, streak: 135,
       points: 14836, level: 10, league: "gold",
     },
-    paths: ["Pre Security (SEC0)", "Cyber Security 101 (SEC1)", "Security Analyst Level 1 (SAL1)"],
+    paths: ["Pre Security (SEC0)", "Cyber Security 101 (SEC1)"], // completed (live data replaces this)
+    inProgress: ["Security Analyst Level 1 (SAL1)"],
   },
 
   /* ---------- PROJECTS (shown in this order) ---------- */
@@ -172,7 +173,7 @@ window.SITE = {
     { when: "2025", tag: "products", title: "Building for real users", text: "A YouTube Focus Mode Chrome extension, a Flutter + Firebase internship tracker, and the SmartBridge × Google AI program." },
     { when: "Jan 2026", tag: "internship", title: "Backend intern at Supreme Pragyna", text: "Six months of FastAPI, PostgreSQL, JWT and RBAC in production code. This is where security became the main interest." },
     { when: "Jul 2026", tag: "cyberspec", title: "Started my own CyberSpec roadmap", text: "One security tool at a time, built from first principles: password analyzer → generator → hashing → file encryptor → port scanner → packet analyzer from raw bytes." },
-    { when: "2026", tag: "thm", title: "Blue team on TryHackMe", text: "Finished SEC0, SEC1 and SAL1: SIEM triage in Splunk/Elastic, incident response, phishing and malware analysis." },
+    { when: "2026", tag: "thm", title: "Blue team on TryHackMe", text: "Finished SEC0 and SEC1; now working through SAL1: SIEM triage in Splunk/Elastic, incident response, phishing and malware analysis." },
     { when: "Nov 2026", tag: "labs", title: "Homelab + cloud", text: "A Kali × Metasploitable 2 vulnerability assessment end to end, and now AWS security labs." },
     { when: "now", tag: "HEAD", title: "Looking for my first security role", text: "SOC, security analyst, network or junior security engineering, while I keep building." },
   ],

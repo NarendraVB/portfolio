@@ -305,7 +305,7 @@ password: ************
 CS grad · VIT Chennai '26 · ${esc(S.location)}
 ex-backend intern (FastAPI, JWT, RBAC)
 builds security tools from first principles
-TryHackMe SEC0 · SEC1 · SAL1 ✓`,
+TryHackMe SEC0 · SEC1 ✓ · SAL1 in progress`,
       projects: () => S.projects.map((p, i) => `  <span class="hl">${String(i + 1).padStart(2, "0")}</span>  ${esc(p.title)} <span class="d">· ${esc(p.kind)}</span>`).join("\n") + `\n\n<span class="d">type 'open &lt;n&gt;' to expand one</span>`,
       open: (a) => {
         const n = parseInt(a[0], 10) - 1; const it = $$(".work-item")[n];
@@ -418,7 +418,10 @@ TryHackMe SEC0 · SEC1 · SAL1 ✓`,
       $("#thm-kpis").innerHTML = tiles.map(([v, l]) => typeof v === "number" ? kpi(v, l) : `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
       countUp($("#thm-kpis"));
       const paths = d.paths && d.paths.length ? d.paths : t.paths;
-      $("#thm-paths").innerHTML = paths.map((p) => `<li>${esc(p)}</li>`).join("") + `<li style="opacity:.75">OverTheWire · Breach CTF</li>`;
+      const prog = (t.inProgress || []).filter((p) => !paths.some((q) => q.toLowerCase().includes(p.toLowerCase().replace(/\s*\(.*\)/, ""))));
+      $("#thm-paths").innerHTML = paths.map((p) => `<li>${esc(p)}</li>`).join("")
+        + prog.map((p) => `<li class="wip">${esc(p)} <span class="mono">in progress</span></li>`).join("")
+        + `<li style="opacity:.75">OverTheWire · Breach CTF</li>`;
       $("#thm-foot").innerHTML = `${d.league ? `<span class="league">${esc(d.league)} league</span> · ` : ""}level ${esc(d.level)} · ${Number(d.points).toLocaleString("en-IN")} pts · ${live ? '<span class="g">● live</span>' : `snapshot ${esc(t.snapshot.date)}`}`;
     };
     draw(t.snapshot, false);
