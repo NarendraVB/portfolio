@@ -25,7 +25,7 @@ window.SITE = {
     github: "https://github.com/NarendraVB",
     linkedin: "https://www.linkedin.com/in/narendra-vb-a76834274",
     tryhackme: "https://tryhackme.com/p/nar7n",
-    leetcode: "", // e.g. "https://leetcode.com/u/your-username"
+    leetcode: "https://leetcode.com/u/NarendraVB/",
   },
 
   resume: "assets/VB_Narendra_Resume.pdf",
@@ -33,15 +33,22 @@ window.SITE = {
   /* ---------- STATS ---------- */
   github: { username: "NarendraVB" },
   leetcode: {
-    username: "", // ← put your LeetCode username here; stats load live
+    username: "NarendraVB", // stats load live through /api/leetcode
+    // shown only if LeetCode can't be reached
+    snapshot: { date: "2026-12-15", total: 2, easy: 2, medium: 0, hard: 0, totalQ: 4143, easyQ: 980, mediumQ: 2162, hardQ: 1001 },
   },
   tryhackme: {
     username: "nar7n",
-    // TryHackMe blocks live lookups, so type your numbers here (leave "" to hide a tile)
-    rank: "",
-    rooms: "",
-    badges: "",
-    streak: "",
+    // Official self-updating TryHackMe badge. Paste the number from your badge embed code
+    // (…/badges/public-profile?userPublicId=XXXXXXX) here:
+    badgeId: "",
+    // Loaded live from TryHackMe's public profile through /api/tryhackme on every visit (cached 1 hour).
+    // The snapshot below only appears if TryHackMe can't be reached.
+    snapshot: {
+      date: "2026-12-15",
+      rank: 67035, topPercentage: 3, rooms: 119, badges: 25, streak: 135,
+      points: 14836, level: 10, league: "gold",
+    },
     paths: ["Pre Security (SEC0)", "Cyber Security 101 (SEC1)", "Security Analyst Level 1 (SAL1)"],
   },
 

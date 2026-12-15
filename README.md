@@ -5,8 +5,8 @@ Personal portfolio of **V.B. Narendra**: plain HTML/CSS/JS, no build step. It ha
 ## Edit content
 Everything lives in **`data.js`**: bio, projects, journey, skills, links and stats usernames.
 
-- LeetCode: set `leetcode.username` (and `links.leetcode`). Stats load live through `api/leetcode.js`.
-- TryHackMe: fill in `rank`, `rooms`, `badges` and `streak`. TryHackMe blocks live lookups, so these are typed in by hand.
+- LeetCode: loads live through `api/leetcode.js` (cached 1 hour). If LeetCode is unreachable, the card shows `leetcode.snapshot`.
+- TryHackMe: `api/tryhackme.js` tries TryHackMe's public profile API, falling back to `tryhackme.snapshot`. TryHackMe often refuses server requests, so for a badge that always updates, set `tryhackme.badgeId` to the userPublicId from your TryHackMe badge embed code.
 - Resume: replace `assets/VB_Narendra_Resume.pdf`.
 
 ## Deploy (Vercel)

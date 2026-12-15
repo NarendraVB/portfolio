@@ -409,15 +409,28 @@ TryHackMe SEC0 · SEC1 · SAL1 ✓`,
     }
   }
 
-  function tryhackme() {
+  async function tryhackme() {
     const t = S.tryhackme;
     $("#thm-link").href = S.links.tryhackme; $("#thm-link").textContent = "@" + t.username + " ↗";
-    const tiles = [["rank", t.rank], ["rooms", t.rooms], ["badges", t.badges], ["day streak", t.streak]].filter(([, v]) => v !== "" && v != null);
-    $("#thm-kpis").innerHTML = tiles.length
-      ? tiles.map(([l, v]) => kpi(v, l)).join("")
-      : kpi(t.paths.length, "learning paths done");
-    countUp($("#thm-kpis"));
-    $("#thm-paths").innerHTML = t.paths.map((p) => `<li>${esc(p)}</li>`).join("") + `<li style="opacity:.75">OverTheWire · Breach CTF</li>`;
+    const draw = (d, live) => {
+      const tiles = [
+        ["#" + Number(d.rank).toLocaleString("en-IN"), `rank · top ${d.topPercentage}%`],
+        [d.rooms, "rooms done"], [d.badges, "badges"], [d.streak, "day streak"],
+      ];
+      $("#thm-kpis").innerHTML = tiles.map(([v, l]) => typeof v === "number" ? kpi(v, l) : `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+      countUp($("#thm-kpis"));
+      const paths = d.paths && d.paths.length ? d.paths : t.paths;
+      $("#thm-paths").innerHTML = paths.map((p) => `<li>${esc(p)}</li>`).join("") + `<li style="opacity:.75">OverTheWire · Breach CTF</li>`;
+      $("#thm-foot").innerHTML = `${d.league ? `<span class="league">${esc(d.league)} league</span> · ` : ""}level ${esc(d.level)} · ${Number(d.points).toLocaleString("en-IN")} pts · ${live ? '<span class="g">● live</span>' : `snapshot ${esc(t.snapshot.date)}`}`;
+    };
+    draw(t.snapshot, false);
+    if (t.badgeId) {
+      $("#thm-badge").innerHTML = `<iframe title="TryHackMe badge" src="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=${encodeURIComponent(t.badgeId)}" loading="lazy"></iframe>`;
+    }
+    try {
+      const r = await fetch(`/api/tryhackme?u=${encodeURIComponent(t.username)}`);
+      if (r.ok) { const d = await r.json(); if (d.live && d.rank) draw(d, true); }
+    } catch {}
   }
 
   async function leetcode() {
@@ -437,7 +450,9 @@ TryHackMe SEC0 · SEC1 · SAL1 ✓`,
         if (r.ok) { const j = await r.json(); d = { total: j.solvedProblem, easy: j.easySolved, medium: j.mediumSolved, hard: j.hardSolved, totalQ: 3700, easyQ: 900, mediumQ: 1900, hardQ: 850 }; }
       } catch {}
     }
-    if (!d || d.total == null) { box.innerHTML = `<p class="empty">couldn't reach LeetCode right now. <a class="g" href="https://leetcode.com/u/${esc(u)}" target="_blank">open profile ↗</a></p>`; return; }
+    let live = true;
+    if (!d || d.total == null) { d = S.leetcode.snapshot; live = false; }
+    if (!d) { box.innerHTML = `<p class="empty">couldn't reach LeetCode right now. <a class="g" href="https://leetcode.com/u/${esc(u)}" target="_blank">open profile ↗</a></p>`; return; }
     const C = 2 * Math.PI * 52, segs = [["easy", "#00b8a3"], ["medium", "#ffc01e"], ["hard", "#ff375f"]];
     let off = 0;
     const arcs = segs.map(([k, c]) => { const len = (d[k] / Math.max(1, d.total)) * C; const s = `<circle cx="65" cy="65" r="52" fill="none" stroke="${c}" stroke-width="9" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 65 65)" stroke-linecap="butt"/>`; off += len; return s; }).join("");
@@ -446,7 +461,8 @@ TryHackMe SEC0 · SEC1 · SAL1 ✓`,
         <text x="65" y="64" text-anchor="middle" fill="#e9ede6" font-family="Space Grotesk" font-weight="700" font-size="30">${d.total}</text>
         <text x="65" y="84" text-anchor="middle" fill="#7d8a82" font-family="JetBrains Mono" font-size="10">solved</text></svg>
       <div class="lc-rows">${segs.map(([k, c]) => `<div>${k} <span style="float:right">${d[k]}${d[k + "Q"] ? " / " + d[k + "Q"] : ""}</span><div class="bar"><span style="width:${d[k + "Q"] ? (d[k] / d[k + "Q"]) * 100 : 0}%;background:${c}"></span></div></div>`).join("")}</div>
-    </div>`;
+    </div>
+    <p class="card-foot mono dim">${live ? '<span class="g">● live</span>' : `snapshot ${esc(S.leetcode.snapshot.date)}`}</p>`;
   }
 
   /* ---------------- konami ---------------- */
