@@ -8,9 +8,9 @@ window.SITE = {
   location: "Bengaluru, India",
   email: "vbnarendra4@gmail.com",
   roles: [
-    "security engineer (in the making)",
+    "security engineer",
     "SOC / blue-team analyst",
-    "backend developer · FastAPI",
+    "backend developer",
     "packet nerd",
     "CTF player",
   ],
