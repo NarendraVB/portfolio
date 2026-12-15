@@ -165,7 +165,7 @@ window.SITE = {
     },
   ],
 
-  /* ---------- LEARNING CURVE (shown as a git-log timeline) ---------- */
+  /* ---------- LEARNING CURVE — hidden for now (section removed from index.html); kept for later ---------- */
   journey: [
     { when: "2022", tag: "init", title: "Started B.Tech CSE at VIT Chennai", text: "Specialising in Cyber Physical Systems; first C, C++ and Java." },
     { when: "2024", tag: "hackathons", title: "Shipped in teams", text: "Solve-A-thon '24 builds, a React Native app, and app development at the Microsoft Innovation Club." },

@@ -151,7 +151,7 @@
     });
 
     // journey
-    $("#journey-list").innerHTML = S.journey.map((j, i) => `
+    if ($("#journey-list")) $("#journey-list").innerHTML = S.journey.map((j, i) => `
       <div class="j reveal ${i === S.journey.length - 1 ? "head" : ""}">
         <div class="when">${esc(j.when)}</div>
         <div><span class="tag">(${esc(j.tag)})</span><h4>${esc(j.title)}</h4><p>${esc(j.text)}</p></div>
@@ -270,7 +270,7 @@ password: ************
     $$(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 4) * 60 + "ms"; io.observe(el); });
     // journey progress line
     const jl = $("#journey-list");
-    addEventListener("scroll", () => {
+    if (jl) addEventListener("scroll", () => {
       const r = jl.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, (innerHeight * 0.6 - r.top) / r.height));
       jl.style.setProperty("--prog", p * 100 + "%");
@@ -294,7 +294,6 @@ password: ************
   <span class="hl">whoami</span>      who is this guy
   <span class="hl">projects</span>    list projects (try: open 1)
   <span class="hl">skills</span>      what I actually know
-  <span class="hl">journey</span>     git log of my learning
   <span class="hl">ctf</span>         my CTFs and writeups
   <span class="hl">stats</span>       jump to live stats
   <span class="hl">resume</span>      download my resume
@@ -315,14 +314,13 @@ TryHackMe SEC0 · SEC1 · SAL1 ✓`,
         return `opening ${esc(S.projects[n].title)}…`;
       },
       skills: () => S.skills.map((g) => `<span class="${g.level === "built" ? "hl" : g.level === "lab" ? "am" : "d"}">[${g.level}]</span> ${esc(g.group)}: ${g.items.map(esc).join(", ")}`).join("\n"),
-      journey: () => S.journey.map((j) => `<span class="am">*</span> <span class="hl">${esc(j.when.padEnd(9))}</span> ${esc(j.title)}`).join("\n"),
       ctf: () => { setTimeout(() => (location.href = "ctf.html"), 500); return "→ cd ~/ctf …"; },
       stats: () => { $("#stats").scrollIntoView({ behavior: "smooth" }); return "→ scrolling to telemetry…"; },
       resume: () => { open(S.resume, "_blank"); return `opening <a href="${esc(S.resume)}" target="_blank">resume.pdf</a>`; },
       contact: () => `email: <a href="mailto:${esc(S.email)}">${esc(S.email)}</a>\nlinkedin: <a href="${esc(L.linkedin)}" target="_blank">${esc(L.linkedin.replace("https://www.", ""))}</a>`,
       socials: () => Object.entries(L).filter(([, u]) => u).map(([k, u]) => `${k.padEnd(10)} <a href="${esc(u)}" target="_blank">${esc(u.replace(/^https?:\/\/(www\.)?/, ""))}</a>`).join("\n"),
       clear: () => { body.innerHTML = ""; return null; },
-      ls: () => "about.txt  projects/  journey.log  resume.pdf  .secrets",
+      ls: () => "about.txt  projects/  ctf/  resume.pdf  .secrets",
       "cat": (a) => a[0] === ".secrets" ? `<span class="err">cat: .secrets: Permission denied</span> <span class="d">(nice try 😄)</span>` : a[0] === "about.txt" ? esc(S.bio[0]) : `<span class="err">cat: ${esc(a[0] || "")}: No such file</span>`,
       sudo: (a) => a.join(" ") === "hire-me" || a.join(" ") === "hire me"
         ? `<span class="hl">[sudo] password for recruiter: ********</span>\n<span class="am">✓ access granted.</span> opening mail client…` + (setTimeout(() => (location.href = "mailto:" + S.email + "?subject=Let's talk"), 900), "")
